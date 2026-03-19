@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flujograma - Terminación de Contrato | Julio Herrera Inmobiliaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo:        #a80d07;
+    --rojo-dark:   #7a0905;
+    --rojo-light:  #fbeaea;
+    --negro:       #040404;
+    --antracita:   #2c2c2c;
+    --gris-medio:  #5a5a5a;
+    --gris-claro:  #f2f2f2;
+    --blanco:      #ffffff;
+    --borde:       #e0e0e0;
+
+    /* Areas */
+    --secretaria:     #1a56a0;
+    --secretaria-bg:  #e8f0fb;
+    --admin:          #1a7a3c;
+    --admin-bg:       #e6f4ec;
+    --juridica:       #c45d00;
+    --juridica-bg:    #fef0e3;
+    --comercial:      #6b2fa0;
+    --comercial-bg:   #f2ebfb;
+    --gerencia:       #a80d07;
+    --gerencia-bg:    #fbeaea;
+    --todas:          #2c2c2c;
+    --todas-bg:       #f0f0f0;
+
+    --decision-bg:    #fffbe6;
+    --decision-borde: #f5c518;
+    --alert-bg:       #fff3cd;
+    --alert-borde:    #ffc107;
+    --si-color:       #1a7a3c;
+    --no-color:       #a80d07;
+
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-hover: 0 6px 24px rgba(0,0,0,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: #f5f5f5;
+    color: var(--negro);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--negro);
+    color: var(--blanco);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid var(--rojo);
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-box {
+    width: 52px; height: 52px;
+    background: var(--rojo);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .header-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .header-title p {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 2px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .header-badge {
+    background: var(--rojo);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── LEYENDA ── */
+  .legend-bar {
+    background: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+    padding: 12px 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .legend-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gris-medio);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-right: 8px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .badge-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .b-sec  { background: var(--secretaria-bg); color: var(--secretaria); }
+  .b-adm  { background: var(--admin-bg);      color: var(--admin); }
+  .b-jur  { background: var(--juridica-bg);   color: var(--juridica); }
+  .b-com  { background: var(--comercial-bg);  color: var(--comercial); }
+  .b-ger  { background: var(--gerencia-bg);   color: var(--gerencia); }
+  .b-tod  { background: var(--todas-bg);      color: var(--todas); }
+  .d-sec  { background: var(--secretaria); }
+  .d-adm  { background: var(--admin); }
+  .d-jur  { background: var(--juridica); }
+  .d-com  { background: var(--comercial); }
+  .d-ger  { background: var(--gerencia); }
+  .d-tod  { background: var(--todas); }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+  }
+
+  /* ── STAGE ── */
+  .stage {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0 20px;
+    margin-bottom: 0;
+  }
+
+  /* Columna izquierda: número + línea */
+  .stage-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .stage-num {
+    width: 46px; height: 46px;
+    background: var(--rojo);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(168,13,7,0.35);
+    z-index: 2;
+    position: relative;
+  }
+  .stage-line {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(to bottom, var(--rojo) 0%, #ddd 100%);
+    margin-top: 6px;
+    margin-bottom: 0;
+    min-height: 40px;
+  }
+  .stage-line.last { background: none; }
+
+  /* Columna derecha: contenido */
+  .stage-body {
+    padding-bottom: 36px;
+  }
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .stage-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--negro);
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); }
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--antracita);
+    flex: 1;
+  }
+  .card-resp {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .card-body {
+    font-size: 12.5px;
+    color: var(--gris-medio);
+    line-height: 1.6;
+  }
+
+  /* ── NOTA ── */
+  .nota {
+    background: var(--gris-claro);
+    border-left: 3px solid #ccc;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--gris-medio);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .nota strong { color: var(--antracita); font-style: normal; }
+
+  /* ── ALERT ── */
+  .alert {
+    background: var(--alert-bg);
+    border: 1px solid var(--alert-borde);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5a4000;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── DECISION ── */
+  .decision-block {
+    background: var(--decision-bg);
+    border: 2px solid var(--decision-borde);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .decision-question {
+    font-size: 13px;
+    font-weight: 700;
+    color: #7a5a00;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .diamond {
+    width: 20px; height: 20px;
+    background: var(--decision-borde);
+    transform: rotate(45deg);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .decision-paths {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .path {
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .path-si {
+    background: #e6f4ec;
+    border: 1px solid #a3d9b1;
+  }
+  .path-no {
+    background: var(--rojo-light);
+    border: 1px solid #f5b3b0;
+  }
+  .path-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .path-si .path-label { color: var(--si-color); }
+  .path-no .path-label { color: var(--no-color); }
+
+  /* ── CONNECTOR ARROW ── */
+  .arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--rojo);
+    font-size: 22px;
+    margin: 2px 0 8px;
+    opacity: 0.5;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    list-style: none;
+    margin-top: 6px;
+  }
+  .checklist li {
+    padding: 3px 0 3px 18px;
+    position: relative;
+    font-size: 12px;
+    color: var(--gris-medio);
+  }
+  .checklist li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--rojo);
+    font-size: 10px;
+    top: 4px;
+  }
+
+  /* ── RESUMEN FINAL ── */
+  .summary-bar {
+    background: var(--negro);
+    color: var(--blanco);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 8px;
+  }
+  .summary-bar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--blanco);
+    margin-bottom: 12px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 8px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .summary-item {
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .summary-item .si-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+  .summary-item .si-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blanco);
+  }
+  .summary-item .si-value.red { color: #f87171; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--negro);
+    color: #666;
+    text-align: center;
+    padding: 16px;
+    font-size: 11px;
+    margin-top: 40px;
+    border-top: 2px solid var(--rojo);
+  }
+  .footer span { color: var(--rojo); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">
+    <div class="logo-box">JH</div>
+    <div class="header-title">
+      <h1>Terminación de Contrato de Arrendamiento<br>y Entrega de Inmueble a Inmobiliaria</h1>
+      <p>Julio Herrera Inmobiliaria &nbsp;·&nbsp; Proceso Interno &nbsp;·&nbsp; Versión 1.0 &nbsp;·&nbsp; 2025</p>
+    </div>
+  </div>
+  <div class="header-badge">Ley 820 de 2003</div>
+</div>
+
+<!-- LEYENDA DE ÁREAS -->
+<div class="legend-bar">
+  <span class="legend-title">Responsables:</span>
+  <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+  <span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span>
+  <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+  <span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span>
+  <span class="badge b-ger"><span class="badge-dot d-ger"></span>Gerencia</span>
+  <span class="badge b-tod"><span class="badge-dot d-tod"></span>Todas las áreas</span>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- ═══════════════ ETAPA 1 ═══════════════ -->
+  <div class="stage">
+    <div class="stage-spine">
+      <div class="stage-num">1</div>
+      <div class="stage-line"></div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-header">
+        <div class="stage-title">Manual de Entrega del Inmueble</div>
+        <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+        <span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span>
+        <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+      </div>
+
+      <div class="alert">
+        <span class="alert-icon">⚠️</span>
+        El envío del manual debe hacerse <strong>apenas el arrendatario dé el preaviso (3 meses antes)</strong> de la finalización del contrato. Antes de enviar, verificar que se esté cumpliendo con la vigencia del contrato correctamente. <strong>REQUIERE REVISIÓN DE JURÍDICA Y ADMINISTRATIVA.</strong>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Elaboración y Envío del Manual de Entrega</div>
+          <div class="card-resp">
+            <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+            <span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span>
+            <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+          </div>
+        </div>
+        <div class="card-body">Elaborar el Manual de Entrega diligenciando los datos del contrato, arrendatario y dirección del inmueble. Exportar en PDF y enviar al correo registrado del arrendatario de acuerdo al formato establecido.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Impresión del Manual de Entrega</div>
+          <div class="card-resp"><span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span></div>
+        </div>
+        <div class="card-body">Imprimir el Manual enviado al arrendatario por correo.</div>
+        <div class="nota"><strong>Nota:</strong> Guardar en la AZ del inmueble.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Notificación al Propietario de la Entrega</div>
+          <div class="card-resp"><span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span></div>
+        </div>
+        <div class="card-body">Enviar correo de acuerdo al formato al propietario informando la terminación del contrato y la próxima entrega del inmueble.</div>
+        <div class="nota"><strong>Nota:</strong> Deben cumplirse todos los puntos del Manual de Entrega por parte del arrendatario para que la Inmobiliaria pueda recibir el inmueble.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ETAPA 2 ═══════════════ -->
+  <div class="stage">
+    <div class="stage-spine">
+      <div class="stage-num">2</div>
+      <div class="stage-line"></div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-header">
+        <div class="stage-title">Verificación de Pago de Cánones</div>
+        <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Soporte de Pago del Canon de Arrendamiento</div>
+          <div class="card-resp"><span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span></div>
+        </div>
+        <div class="card-body">Verificar en la plataforma de pagos que el arrendatario no tenga moras por concepto de cánones de arrendamiento.</div>
+        <div class="nota"><strong>Condición:</strong> Para iniciar con el proceso, el arrendatario debe cancelar el canon de arrendamiento y encontrarse al día del mes en curso en el que va a entregar el inmueble. <strong>Sin paz en pagos no se avanza.</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ETAPA 3 ═══════════════ -->
+  <div class="stage">
+    <div class="stage-spine">
+      <div class="stage-num">3</div>
+      <div class="stage-line"></div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-header">
+        <div class="stage-title">Previsita al Inmueble</div>
+        <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+        <span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Agendamiento de la Previsita</div>
+          <div class="card-resp"><span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span></div>
+        </div>
+        <div class="card-body">Antes del día 15 del mes en curso, enviar correo al arrendatario preguntando cuándo puede recibir al asesor para la realización de la previsita.</div>
+        <div class="nota"><strong>Nota:</strong> Secretaría debe enviar el correo y estar pendiente de la confirmación del arrendatario para agendar en Google Calendar.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Elaboración e Impresión del Acta de Previsita</div>
+          <div class="card-resp"><span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span></div>
+        </div>
+        <div class="card-body">Elaborar e imprimir el acta de previsita. El asesor comercial asiste a la previsita llevando:</div>
+        <ul class="checklist">
+          <li>Acta de la Previsita</li>
+          <li>Inventario Documental de cuando se entregó el inmueble</li>
+          <li>Inventario Fotográfico descargado en el celular de cuando se entregó el inmueble (si aplica)</li>
+          <li>Contrato de Arrendamiento y papelería anexa de cuando se entregó el inmueble</li>
+          <li>Manual de Entrega impreso</li>
+        </ul>
+        <div class="nota"><strong>Importante:</strong> Ninguno de estos documentos se entregan al arrendatario ni se le permite que escriba, raye o realice anotaciones sobre estos. Son meramente informativos. <strong>El arrendatario solo debe firmar el Acta.</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Realización de la Previsita al Inmueble</div>
+          <div class="card-resp"><span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span></div>
+        </div>
+        <div class="card-body">Explicar al arrendatario en el desarrollo de la previsita lo que indica el Manual de Entrega. Con énfasis en:
+          <ul class="checklist">
+            <li>Para calcular la Provisión de servicios públicos deben enviar las últimas facturas de agua, luz y gas en original y soportes de pago</li>
+            <li>Deben enviar el número de radicado de cancelación y/o traslado del Internet</li>
+            <li>Deben solicitar el Paz y Salvo de Administración para la realización de la mudanza</li>
+            <li>Condiciones materiales en que debe entregarse el inmueble</li>
+            <li>Hacer énfasis en los días disponibles para cumplir cada punto del Manual de Entrega</li>
+          </ul>
+        </div>
+        <div class="nota"><strong>Requisito:</strong> Debe estar presente el arrendatario o un mayor de edad autorizado por escrito previamente por el arrendatario.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Envío del Acta de Previsita</div>
+          <div class="card-resp"><span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span></div>
+        </div>
+        <div class="card-body">Escanear y enviar al arrendatario el acta de previsita.</div>
+        <div class="nota"><strong>Nota:</strong> No hay formato; es adjuntar el archivo indicando en el cuerpo del texto: día, fecha, hora, asesor y dirección en la cual se llevó la previsita.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ETAPA 4 ═══════════════ -->
+  <div class="stage">
+    <div class="stage-spine">
+      <div class="stage-num">4</div>
+      <div class="stage-line"></div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-header">
+        <div class="stage-title">Provisión de Servicios Públicos</div>
+        <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+        <span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span>
+        <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+        <span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recepción de Facturas de Servicios Públicos</div>
+          <div class="card-resp">
+            <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+            <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+          </div>
+        </div>
+        <div class="card-body">El arrendatario debe enviar por correo las últimas facturas de agua, luz y gas <strong>debidamente escaneadas por ambas caras y legibles, más soportes de pago de las mismas.</strong></div>
+        <div class="nota"><strong>Verificar:</strong> Que sean las últimas facturas facturadas por cada empresa prestadora, que no existan cobros adicionales, moras, recargos por reconexión u otro cobro no habitual. También corroborar que estén pagadas. En caso de cobros no habituales, informar a Área Jurídica.</div>
+      </div>
+
+      <div class="decision-block">
+        <div class="decision-question"><div class="diamond"></div> ¿La información de facturas está completa y al día, sin cobros adicionales?</div>
+        <div class="decision-paths">
+          <div class="path path-si">
+            <div class="path-label">✅ SÍ — Información completa</div>
+            <strong>Se procede a elaborar la Provisión de Servicios Públicos.</strong>
+            <ul class="checklist">
+              <li>Elaborar provisión mediante el formato. Crear hoja nueva con información del contrato, arrendatario y facturas.</li>
+              <li>Si hay facturas pendientes por cancelar, sumarlas a la provisión e imprimir la factura faltante.</li>
+              <li>Enviar correo al arrendatario adjuntando la provisión en PDF (Administrativa). No enviar sin releerlo.</li>
+              <li>Subir el valor de la provisión en PSE (Jurídica). Enviar correo y factura PSE el mismo día.</li>
+              <li>Arrendatario debe cancelar la provisión en un lapso de 1 a 3 días (Comercial hace seguimiento).</li>
+              <li>Imprimir soporte de pago y provisión y adjuntar al paquete de entrega (Secretaría).</li>
+            </ul>
+          </div>
+          <div class="path path-no">
+            <div class="path-label">❌ NO — Información incompleta o cobros adicionales</div>
+            <strong>Se procede a pausar y/o cancelar la entrega.</strong>
+            <ul class="checklist">
+              <li>Enviar correo al arrendatario (Administrativa) informando el estado e indicando que debe retirar el cobro de la factura para continuar con la entrega.</li>
+              <li>Correo sin formato, elaborado por Administrativa o Jurídica. Requiere revisión antes de enviar.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Arrendatario no paga la Provisión de Servicios Públicos</div>
+          <div class="card-resp">
+            <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+            <span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span>
+            <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+          </div>
+        </div>
+        <div class="card-body">Si no hay respuesta del arrendatario en el tiempo establecido (1-3 días), enviar un correo informando el estado de la entrega del inmueble al arrendatario.</div>
+        <div class="nota"><strong>REQUIERE REVISIÓN DE ADMINISTRATIVA Y/O JURÍDICA.</strong> No enviar el correo sin leerlo y verificar que todo encuadre para el caso concreto. Si es necesario, llamar al arrendatario para recordarle el pago. Si tiene alguna objeción, debe enviarla por correo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ETAPA 5 ═══════════════ -->
+  <div class="stage">
+    <div class="stage-spine">
+      <div class="stage-num">5</div>
+      <div class="stage-line"></div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-header">
+        <div class="stage-title">Certificado o Número de Traslado/Cancelación de TV e Internet</div>
+        <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+        <span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recepción del Certificado de TV/Internet</div>
+          <div class="card-resp">
+            <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+            <span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span>
+          </div>
+        </div>
+        <div class="card-body">Comercial hace seguimiento para que el arrendatario envíe el certificado o número de traslado/cancelación del servicio de TV e Internet en un lapso de 1 a 3 días. Secretaría imprime el certificado o anota el número en el Manual de Entrega.</div>
+        <div class="nota"><strong>Nota:</strong> Si es necesario, llamar al arrendatario para recordarle que debe enviar esto. Si tiene alguna objeción, debe enviar un correo con su respuesta.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ETAPA 6 ═══════════════ -->
+  <div class="stage">
+    <div class="stage-spine">
+      <div class="stage-num">6</div>
+      <div class="stage-line"></div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-header">
+        <div class="stage-title">Paz y Salvo de Administración</div>
+        <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+        <span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Solicitud del Paz y Salvo a la Administración</div>
+          <div class="card-resp">
+            <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+            <span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span>
+          </div>
+        </div>
+        <div class="card-body">Comercial hace seguimiento para que el arrendatario gestione el Paz y Salvo ante la administración. Secretaría envía correo a la administración solicitándolo.</div>
+        <div class="nota"><strong>Nota:</strong> No hay formato. El correo debe incluir número de apartamento/casa y solicitar el paz y salvo hasta la finalización del mes en curso. <strong>Copiar al arrendatario para que esté enterado.</strong> Si es necesario, llamar al arrendatario para recordarle.</div>
+      </div>
+
+      <div class="decision-block">
+        <div class="decision-question"><div class="diamond"></div> ¿El arrendatario o la administración envía el Paz y Salvo?</div>
+        <div class="decision-paths">
+          <div class="path path-si">
+            <div class="path-label">✅ SÍ — Recibe el Paz y Salvo</div>
+            Secretaría imprime el paz y salvo y lo adjunta al paquete de entrega.
+          </div>
+          <div class="path path-no">
+            <div class="path-label">❌ NO — No lo envían</div>
+            Secretaría, Administrativa y/o Jurídica envían correo informando el estado de la entrega al arrendatario. <strong>REQUIERE REVISIÓN DE ADMINISTRATIVA Y/O JURÍDICA.</strong> No enviar sin leerlo y verificar que encuadre para el caso concreto.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ETAPA 7 ═══════════════ -->
+  <div class="stage">
+    <div class="stage-spine">
+      <div class="stage-num">7</div>
+      <div class="stage-line"></div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-header">
+        <div class="stage-title">Agendamiento y Diligencia de Entrega del Inmueble</div>
+        <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+        <span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span>
+        <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+        <span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span>
+        <span class="badge b-ger"><span class="badge-dot d-ger"></span>Gerencia</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Agendamiento de la Entrega del Inmueble</div>
+          <div class="card-resp">
+            <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+            <span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span>
+            <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+          </div>
+        </div>
+        <div class="card-body">Verificar que todos los puntos del Manual de Entrega estén cumplidos. Proceder a enviar correo al arrendatario agendando la entrega del inmueble.</div>
+        <div class="nota"><strong>REQUIERE REVISIÓN DE ADMINISTRATIVA Y/O JURÍDICA. Agendar en Google Calendar.</strong> La entrega debe realizarse el <strong>último día hábil del mes en curso</strong> o a más tardar el día 01 del siguiente mes. En caso contrario, el arrendatario <strong>DEBE CANCELAR LOS DÍAS ADICIONALES DE ARRIENDO.</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Impresión del Acta de Entrega</div>
+          <div class="card-resp"><span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span></div>
+        </div>
+        <div class="card-body">Imprimir el Acta de Entrega para ser diligenciada el día de la entrega del inmueble.</div>
+        <div class="nota"><strong>Nota:</strong> Solo el asesor lo diligencia y es el arrendatario quien firma. Debe incluir los aspectos importantes sobre mantenimientos.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Diligencia de Entrega del Inmueble — Revisión Completa</div>
+          <div class="card-resp"><span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span></div>
+        </div>
+        <div class="card-body">
+          Ir al inmueble con el paquete documental: Contrato + documentación anexa, inventario documental y fotográfico, contrato y papelería de cuando se entregó, manual de entrega impreso.
+          <ul class="checklist">
+            <li>Revisar el inmueble en su totalidad: luces, sanitarios, estufa, horno, extractor, muebles, closets, puertas, ventanas, duchas, calentador</li>
+            <li>Revisar versus inventario fotográfico y documental: mantenimiento, pintura (todas las paredes en buen estado, sin chazos ni puntillas), aseo interior de horno, extractor, closets, muebles, sanitarios, duchas</li>
+            <li>Revisar blackouts, cortinas y velos: que estén en buen estado e instalados</li>
+            <li>Verificar que no haya decodificadores, cableado de internet ni controles</li>
+            <li>Probar tomas e interruptores</li>
+            <li>Recibir TODAS las llaves de entrada, chips (si aplica) y verificar que correspondan a lo entregado al inicio del contrato</li>
+            <li>Verificar que el garaje esté desocupado y el depósito desocupado y con llave</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="decision-block">
+        <div class="decision-question"><div class="diamond"></div> ¿El inmueble se encuentra en condiciones materiales óptimas y conformes a como fue entregado?</div>
+        <div class="decision-paths">
+          <div class="path path-si">
+            <div class="path-label">✅ SÍ — Recibe el inmueble a satisfacción</div>
+            <ul class="checklist">
+              <li>Diligenciar el acta de entrega. El acta original en físico reposa en los archivos de la inmobiliaria; el arrendatario no puede llevársela.</li>
+              <li>El asesor recibe llaves, las prueba, cierra registro de agua, gas y baja los tacos.</li>
+              <li>Realizar registro fotográfico de mínimo <strong>30 fotos en horizontal</strong> de todo el inmueble.</li>
+              <li>Grabar video <strong>horizontal y vertical de mínimo 1 minuto.</strong></li>
+              <li>Poner avisos en ventanas y en portería si lo permiten (en caso que el inmueble siga en arriendo y/o venta).</li>
+            </ul>
+          </div>
+          <div class="path path-no">
+            <div class="path-label">❌ NO — No recibe el inmueble</div>
+            <ul class="checklist">
+              <li>Informar por teléfono a <strong>Administrativa y/o Jurídica y/o Gerencia</strong> para definir cómo proceder.</li>
+              <li>De acuerdo a lo autorizado, diligenciar el acta sin recibir llaves y retirarse del inmueble.</li>
+              <li>Administrativa o Jurídica procede a enviar correo explicando por qué no se recibe el inmueble.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ETAPA 8 ═══════════════ -->
+  <div class="stage">
+    <div class="stage-spine">
+      <div class="stage-num">8</div>
+      <div class="stage-line last"></div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-header">
+        <div class="stage-title">Culminación del Proceso de Entrega</div>
+        <span class="badge b-tod"><span class="badge-dot d-tod"></span>Todas las áreas</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Entrega del Paquete Documental y Llaves</div>
+          <div class="card-resp">
+            <span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span>
+            <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+          </div>
+        </div>
+        <div class="card-body">Comercial entrega el paquete documental a Secretaría. Las llaves deben quedar en la oficina marcadas con el nombre del inmueble. Comercial descarga y guarda fotos y video en el Drive de FOTOS DE INMUEBLES.</div>
+        <div class="nota"><strong>Nota:</strong> Revisar en la carpeta si ya está el inmueble creado con fotos. Actualizar si las nuevas son mejores.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Archivo y Gestión Documental</div>
+          <div class="card-resp">
+            <span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span>
+            <span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span>
+            <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="checklist">
+            <li>Secretaría revisará con Administrativa y/o Jurídica y archivará el expediente.</li>
+            <li>Secretaría agrega las cuentas contrato en la Hoja de SERVICIOS PÚBLICOS del cuadro de arriendos del mes en curso.</li>
+            <li>Secretaría edita videos en Canva y los sube al canal de YouTube de acuerdo al formato de los videos anteriores.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Publicación del Inmueble Desocupado en Arriendo o Venta</div>
+          <div class="card-resp">
+            <span class="badge b-com"><span class="badge-dot d-com"></span>Comercial</span>
+            <span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span>
+            <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+          </div>
+        </div>
+        <div class="card-body">Subir el link en Fincaraíz y Ciencuadras de acuerdo a lo acordado con Administrativa y/o Jurídica, quien indica el precio.</div>
+        <div class="nota"><strong>Nota:</strong> Revisar si en Fincaraíz o Ciencuadras ya existe el link del inmueble para solo modificar fotos y valor.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Publicación en DOMUS y Servicios Públicos</div>
+          <div class="card-resp"><span class="badge b-sec"><span class="badge-dot d-sec"></span>Secretaría</span></div>
+        </div>
+        <div class="card-body">Secretaría sube el inmueble a DOMUS creando una ficha, de acuerdo a lo acordado con Administrativa y/o Jurídica. Agrega las cuentas contrato en la hoja de servicios públicos del libro de Excel del Cuadro de Arriendos del mes en curso.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Informe al Propietario y Retiro del Seguro</div>
+          <div class="card-resp">
+            <span class="badge b-adm"><span class="badge-dot d-adm"></span>Administrativa</span>
+            <span class="badge b-jur"><span class="badge-dot d-jur"></span>Jurídica</span>
+          </div>
+        </div>
+        <div class="card-body">Administrativa envía correo al propietario informando la entrega del inmueble. Jurídica retira el inmueble del seguro dentro de los primeros 15 días siguientes al mes de entrega.</div>
+        <div class="nota"><strong>Nota:</strong> No enviar el correo sin leerlo y verificar que todo encuadre para el caso concreto. En caso de que exista algún valor por reclamar por concepto de amparo integral, hacerlo.</div>
+      </div>
+
+      <!-- RESUMEN -->
+      <div class="summary-bar">
+        <h3>⚖️ Aspectos Jurídicos Clave — Ley 820 de 2003</h3>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="si-label">Preaviso del Arrendatario</div>
+            <div class="si-value red">3 meses antes de la finalización del contrato</div>
+          </div>
+          <div class="summary-item">
+            <div class="si-label">Fecha límite de entrega</div>
+            <div class="si-value">Último día hábil del mes o máximo el día 1 del siguiente</div>
+          </div>
+          <div class="summary-item">
+            <div class="si-label">Días adicionales de arriendo</div>
+            <div class="si-value red">Se cobran si la entrega supera la fecha límite</div>
+          </div>
+          <div class="summary-item">
+            <div class="si-label">Acta de entrega original</div>
+            <div class="si-value">Reposa en los archivos de la Inmobiliaria</div>
+          </div>
+          <div class="summary-item">
+            <div class="si-label">Paz y salvo de administración</div>
+            <div class="si-value red">Obligatorio para autorizar la mudanza</div>
+          </div>
+          <div class="summary-item">
+            <div class="si-label">Retiro del seguro</div>
+            <div class="si-value">Máximo 15 días hábiles del mes siguiente</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  <strong style="color:#fff">Julio Herrera Inmobiliaria</strong> &nbsp;·&nbsp;
+  <span>Tu hogar en las mejores manos</span> &nbsp;·&nbsp;
+  Proceso Interno v1.0 &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; Basado en Ley 820 de 2003
+</div>
+
+</body>
+</html>
